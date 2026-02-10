@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Kariyamma Devi Temple</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/admin/css/admin-style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h2>🕉️ Temple Admin</h2>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="manage-poojas.html">Manage Poojas</a></li>
+                    <li><a href="manage-events.html">Manage Events</a></li>
+                    <li><a href="manage-gallery.html">Manage Gallery</a></li>
+                    <li><a href="manage-donations.html">Manage Donations</a></li>
+                    <li><a href="manage-announcements.html">Manage Announcements</a></li>
+                    <li><a href="#" onclick="adminApp.logout(); return false;">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Dashboard</h1>
+                <button onclick="adminApp.logout()" class="admin-logout">Logout</button>
+            </div>
+
+            <div class="admin-stats" id="stats">
+                <div class="stat-card">
+                    <h3 id="total-poojas">-</h3>
+                    <p>Total Poojas</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, var(--admin-success), #229954);">
+                    <h3 id="total-events">-</h3>
+                    <p>Total Events</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, var(--admin-warning), #D68910);">
+                    <h3 id="total-gallery">-</h3>
+                    <p>Gallery Items</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, var(--admin-danger), #C0392B);">
+                    <h3 id="total-donations">-</h3>
+                    <p>Total Donations</p>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2>Quick Actions</h2>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <a href="manage-poojas.html" class="btn btn-primary">Add Pooja</a>
+                    <a href="manage-events.html" class="btn btn-primary">Add Event</a>
+                    <a href="manage-gallery.html" class="btn btn-primary">Upload Media</a>
+                    <a href="manage-announcements.html" class="btn btn-primary">New Announcement</a>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2>Recent Activity</h2>
+                <p>Welcome to the Kariyamma Devi Temple Admin Panel. Use the navigation menu to manage temple content.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        async function loadStats() {
+            try {
+                // Load poojas count
+                const poojas = await adminApp.fetchAPI('/poojas');
+                document.getElementById('total-poojas').textContent = poojas.data.length;
+
+                // Load events count
+                const events = await adminApp.fetchAPI('/events');
+                document.getElementById('total-events').textContent = events.data.length;
+
+                // Load gallery count
+                const gallery = await adminApp.fetchAPI('/gallery');
+                document.getElementById('total-gallery').textContent = gallery.data.length;
+
+                // Load donations stats
+                const donations = await adminApp.fetchAPI('/donations/stats');
+                document.getElementById('total-donations').textContent = donations.data.total_donations;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        loadStats();
+    </script>
+</body>
+
+</html>

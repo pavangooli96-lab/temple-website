@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="poojas.title">ಪೂಜೆ ಮತ್ತು ಸೇವಾ ಸಮಯ - ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="temple-info">
+                    <span>📞 +91-XXXXXXXXXX</span>
+                    <span>📧 kariyammatemple@example.com</span>
+                </div>
+                <button id="lang-toggle" class="lang-toggle">English</button>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🕉️</div>
+                    <div class="logo-text">
+                        <h1 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h1>
+                        <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ</p>
+                    </div>
+                </div>
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle">☰</button>
+                <nav class="nav">
+                    <a href="index.html" data-i18n="nav.home">ಮುಖಪುಟ</a>
+                    <a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a>
+                    <a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a>
+                    <a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a>
+                    <a href="gallery.html" data-i18n="nav.gallery">ಗ್ಯಾಲರಿ</a>
+                    <a href="donations.html" data-i18n="nav.donations">ದೇಣಿಗೆಗಳು</a>
+                    <a href="announcements.html" data-i18n="nav.announcements">ಪ್ರಕಟಣೆಗಳು</a>
+                    <a href="contact.html" data-i18n="nav.contact">ಸಂಪರ್ಕಿಸಿ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="section-title" data-i18n="poojas.title">ಪೂಜೆ ಮತ್ತು ಸೇವಾ ಸಮಯ</h1>
+            <div id="poojas-content"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h3>
+                    <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ - 577527, ಕರ್ನಾಟಕ</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="nav.home">ಮುಖಪುಟ</h3>
+                    <p><a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a></p>
+                    <p><a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a></p>
+                    <p><a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="contact.title">ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ</h3>
+                    <p>📞 +91-XXXXXXXXXX</p>
+                    <p>📧 kariyammatemple@example.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2026 ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ. ಎಲ್ಲಾ ಹಕ್ಕುಗಳೂ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        async function loadPoojas() {
+            const container = document.getElementById('poojas-content');
+            templeApp.showLoading('poojas-content');
+
+            try {
+                const response = await templeApp.fetchPoojas();
+                const poojas = response.data;
+
+                if (poojas.length === 0) {
+                    container.innerHTML = `<p class="text-center">${templeApp.t('common.noData')}</p>`;
+                    return;
+                }
+
+                const lang = templeApp.currentLang();
+                const groupedPoojas = {
+                    daily: poojas.filter(p => p.type === 'daily'),
+                    weekly: poojas.filter(p => p.type === 'weekly'),
+                    special: poojas.filter(p => p.type === 'special')
+                };
+
+                let html = '';
+
+                Object.keys(groupedPoojas).forEach(type => {
+                    if (groupedPoojas[type].length > 0) {
+                        html += `
+                            <h2 class="mt-3" data-i18n="poojas.${type}">${templeApp.t('poojas.' + type)}</h2>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="poojas.name">${templeApp.t('poojas.name')}</th>
+                                            <th data-i18n="poojas.time">${templeApp.t('poojas.time')}</th>
+                                            ${type === 'weekly' ? `<th data-i18n="poojas.day">${templeApp.t('poojas.day')}</th>` : ''}
+                                            <th data-i18n="poojas.description">${templeApp.t('poojas.description')}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${groupedPoojas[type].map(pooja => `
+                                            <tr>
+                                                <td><strong>${pooja['name_' + lang]}</strong></td>
+                                                <td>${pooja.time}</td>
+                                                ${type === 'weekly' ? `<td>${pooja.day || '-'}</td>` : ''}
+                                                <td>${pooja['description_' + lang] || '-'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+                });
+
+                container.innerHTML = html;
+            } catch (error) {
+                templeApp.showError('poojas-content', templeApp.t('common.error'));
+            }
+        }
+
+        loadPoojas();
+    </script>
+</body>
+
+</html>

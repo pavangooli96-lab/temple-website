@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Poojas - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/admin/css/admin-style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h2>🕉️ Temple Admin</h2>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="manage-poojas.html" class="active">Manage Poojas</a></li>
+                    <li><a href="manage-events.html">Manage Events</a></li>
+                    <li><a href="manage-gallery.html">Manage Gallery</a></li>
+                    <li><a href="manage-donations.html">Manage Donations</a></li>
+                    <li><a href="manage-announcements.html">Manage Announcements</a></li>
+                    <li><a href="#" onclick="adminApp.logout(); return false;">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Manage Poojas</h1>
+                <button onclick="adminApp.logout()" class="admin-logout">Logout</button>
+            </div>
+
+            <div class="admin-card">
+                <h2 id="form-title">Add New Pooja</h2>
+                <div id="message"></div>
+                <form id="pooja-form" class="admin-form">
+                    <input type="hidden" id="pooja-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name-en">Pooja Name (English) *</label>
+                            <input type="text" id="name-en" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="name-kn">Pooja Name (Kannada) *</label>
+                            <input type="text" id="name-kn" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="time">Time *</label>
+                            <input type="text" id="time" placeholder="e.g., 6:00 AM" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Type *</label>
+                            <select id="type" required>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="special">Special</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="day">Day (for weekly poojas)</label>
+                        <input type="text" id="day" placeholder="e.g., Monday">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="description-en">Description (English)</label>
+                            <textarea id="description-en" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="description-kn">Description (Kannada)</label>
+                            <textarea id="description-kn" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">Save Pooja</button>
+                        <button type="button" onclick="resetForm()" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>All Poojas</h2>
+                <div id="poojas-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        let editingId = null;
+
+        async function loadPoojas() {
+            try {
+                const response = await adminApp.fetchAPI('/poojas');
+                const poojas = response.data;
+
+                if (poojas.length === 0) {
+                    document.getElementById('poojas-list').innerHTML = '<p>No poojas added yet.</p>';
+                    return;
+                }
+
+                const html = `
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name (EN)</th>
+                                <th>Name (KN)</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Day</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${poojas.map(p => `
+                                <tr>
+                                    <td>${p.name_en}</td>
+                                    <td>${p.name_kn}</td>
+                                    <td>${p.time}</td>
+                                    <td>${p.type}</td>
+                                    <td>${p.day || '-'}</td>
+                                    <td class="actions">
+                                        <button onclick="editPooja(${p.id})" class="btn-edit">Edit</button>
+                                        <button onclick="deletePooja(${p.id})" class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+
+                document.getElementById('poojas-list').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading poojas:', error);
+            }
+        }
+
+        async function editPooja(id) {
+            try {
+                const response = await adminApp.fetchAPI(`/poojas/${id}`);
+                const pooja = response.data;
+
+                editingId = id;
+                document.getElementById('pooja-id').value = id;
+                document.getElementById('form-title').textContent = 'Edit Pooja';
+                document.getElementById('name-en').value = pooja.name_en;
+                document.getElementById('name-kn').value = pooja.name_kn;
+                document.getElementById('time').value = pooja.time;
+                document.getElementById('type').value = pooja.type;
+                document.getElementById('day').value = pooja.day || '';
+                document.getElementById('description-en').value = pooja.description_en || '';
+                document.getElementById('description-kn').value = pooja.description_kn || '';
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        }
+
+        async function deletePooja(id) {
+            if (!adminApp.confirmDelete('Are you sure you want to delete this pooja?')) {
+                return;
+            }
+
+            try {
+                await adminApp.fetchAPI(`/admin/poojas/${id}`, { method: 'DELETE' });
+                adminApp.showSuccess('message', 'Pooja deleted successfully!');
+                loadPoojas();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        }
+
+        function resetForm() {
+            editingId = null;
+            document.getElementById('pooja-form').reset();
+            document.getElementById('pooja-id').value = '';
+            document.getElementById('form-title').textContent = 'Add New Pooja';
+        }
+
+        document.getElementById('pooja-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                name_en: document.getElementById('name-en').value,
+                name_kn: document.getElementById('name-kn').value,
+                time: document.getElementById('time').value,
+                type: document.getElementById('type').value,
+                day: document.getElementById('day').value,
+                description_en: document.getElementById('description-en').value,
+                description_kn: document.getElementById('description-kn').value
+            };
+
+            try {
+                if (editingId) {
+                    await adminApp.fetchAPI(`/admin/poojas/${editingId}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(data)
+                    });
+                    adminApp.showSuccess('message', 'Pooja updated successfully!');
+                } else {
+                    await adminApp.fetchAPI('/admin/poojas', {
+                        method: 'POST',
+                        body: JSON.stringify(data)
+                    });
+                    adminApp.showSuccess('message', 'Pooja added successfully!');
+                }
+
+                resetForm();
+                loadPoojas();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        });
+
+        loadPoojas();
+    </script>
+</body>
+
+</html>

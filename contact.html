@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="contact.title">ಸಂಪರ್ಕಿಸಿ - ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="temple-info">
+                    <span>📞 +91-XXXXXXXXXX</span>
+                    <span>📧 kariyammatemple@example.com</span>
+                </div>
+                <button id="lang-toggle" class="lang-toggle">English</button>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🕉️</div>
+                    <div class="logo-text">
+                        <h1 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h1>
+                        <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ</p>
+                    </div>
+                </div>
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle">☰</button>
+                <nav class="nav">
+                    <a href="index.html" data-i18n="nav.home">ಮುಖಪುಟ</a>
+                    <a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a>
+                    <a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a>
+                    <a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a>
+                    <a href="gallery.html" data-i18n="nav.gallery">ಗ್ಯಾಲರಿ</a>
+                    <a href="donations.html" data-i18n="nav.donations">ದೇಣಿಗೆಗಳು</a>
+                    <a href="announcements.html" data-i18n="nav.announcements">ಪ್ರಕಟಣೆಗಳು</a>
+                    <a href="contact.html" data-i18n="nav.contact">ಸಂಪರ್ಕಿಸಿ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="section-title" data-i18n="contact.title">ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ</h1>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 data-i18n="contact.address">ವಿಳಾಸ</h3>
+                    <p>Kariyamma Devi Temple<br>
+                        Goolihatti Village<br>
+                        Hosadurga Taluk<br>
+                        Chitradurga - 577527<br>
+                        Karnataka, India</p>
+                </div>
+
+                <div class="card">
+                    <h3 data-i18n="contact.phone">ದೂರವಾಣಿ</h3>
+                    <p>📞 +91-XXXXXXXXXX</p>
+                    <h3 class="mt-2" data-i18n="contact.email">ಇಮೇಲ್</h3>
+                    <p>📧 kariyammatemple@example.com</p>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <h2 class="text-center mb-2" data-i18n="contact.getDirections">ದಿಕ್ಕುಗಳನ್ನು ಪಡೆಯಿರಿ</h2>
+                <div style="width: 100%; height: 400px; border-radius: var(--radius-lg); overflow: hidden;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.84916296526!2d76.09471865!3d13.7373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ0JzE0LjMiTiA3NsKwMjMnNTIuOCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="mt-3" style="max-width: 600px; margin: 2rem auto;">
+                <h2 class="text-center mb-2" data-i18n="contact.sendMessage">ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ</h2>
+                <div id="contact-message"></div>
+                <form id="contact-form" class="card">
+                    <div class="form-group">
+                        <label for="name" data-i18n="contact.name">ಹೆಸರು</label>
+                        <input type="text" id="name" required data-i18n-placeholder="contact.name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" data-i18n="contact.email">ಇಮೇಲ್</label>
+                        <input type="email" id="email" data-i18n-placeholder="contact.email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" data-i18n="contact.phone">ದೂರವಾಣಿ</label>
+                        <input type="tel" id="phone" data-i18n-placeholder="contact.phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" data-i18n="contact.message">ಸಂದೇಶ</label>
+                        <textarea id="message" required data-i18n-placeholder="contact.message"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;"
+                        data-i18n="contact.submit">ಸಲ್ಲಿಸಿ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h3>
+                    <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ - 577527, ಕರ್ನಾಟಕ</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="nav.home">ಮುಖಪುಟ</h3>
+                    <p><a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a></p>
+                    <p><a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a></p>
+                    <p><a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="contact.title">ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ</h3>
+                    <p>📞 +91-XXXXXXXXXX</p>
+                    <p>📧 kariyammatemple@example.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2026 ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ. ಎಲ್ಲಾ ಹಕ್ಕುಗಳೂ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const response = await templeApp.submitContact(data);
+                templeApp.showSuccess('contact-message', templeApp.t('contact.thankYou'));
+                document.getElementById('contact-form').reset();
+
+                setTimeout(() => {
+                    document.getElementById('contact-message').innerHTML = '';
+                }, 5000);
+            } catch (error) {
+                templeApp.showError('contact-message', error.message);
+            }
+        });
+    </script>
+</body>
+
+</html>

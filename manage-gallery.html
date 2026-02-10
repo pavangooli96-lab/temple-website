@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Gallery - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/admin/css/admin-style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h2>🕉️ Temple Admin</h2>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="manage-poojas.html">Manage Poojas</a></li>
+                    <li><a href="manage-events.html">Manage Events</a></li>
+                    <li><a href="manage-gallery.html" class="active">Manage Gallery</a></li>
+                    <li><a href="manage-donations.html">Manage Donations</a></li>
+                    <li><a href="manage-announcements.html">Manage Announcements</a></li>
+                    <li><a href="#" onclick="adminApp.logout(); return false;">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Manage Gallery</h1>
+                <button onclick="adminApp.logout()" class="admin-logout">Logout</button>
+            </div>
+
+            <div class="admin-card">
+                <h2>Upload Media</h2>
+                <div id="message"></div>
+                <form id="upload-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="file">Select File (Image or Video) *</label>
+                        <input type="file" id="file" accept="image/*,video/*" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Type *</label>
+                        <select id="type" required>
+                            <option value="image">Image</option>
+                            <option value="video">Video</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title-en">Title (English)</label>
+                            <input type="text" id="title-en">
+                        </div>
+                        <div class="form-group">
+                            <label for="title-kn">Title (Kannada)</label>
+                            <input type="text" id="title-kn">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="description-en">Description (English)</label>
+                            <textarea id="description-en" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="description-kn">Description (Kannada)</label>
+                            <textarea id="description-kn" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="festival">Festival/Event Name</label>
+                        <input type="text" id="festival" placeholder="e.g., Annual Jatre 2026">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Gallery Items</h2>
+                <div id="gallery-list" class="gallery-grid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        async function loadGallery() {
+            try {
+                const response = await adminApp.fetchAPI('/gallery');
+                const items = response.data;
+
+                if (items.length === 0) {
+                    document.getElementById('gallery-list').innerHTML = '<p>No media uploaded yet.</p>';
+                    return;
+                }
+
+                const html = items.map(item => `
+                    <div class="gallery-item" style="position: relative;">
+                        ${item.type === 'image'
+                        ? `<img src="${item.url}" alt="${item.title_en || 'Temple photo'}">`
+                        : `<video src="${item.url}" controls style="width:100%;"></video>`
+                    }
+                        <div style="padding: 0.5rem; background: white;">
+                            <strong>${item.title_en || 'Untitled'}</strong>
+                            <button onclick="deleteItem(${item.id})" class="btn-delete" style="float: right;">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.getElementById('gallery-list').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading gallery:', error);
+            }
+        }
+
+        async function deleteItem(id) {
+            if (!adminApp.confirmDelete('Delete this media item?')) return;
+
+            try {
+                await adminApp.fetchAPI(`/admin/gallery/${id}`, { method: 'DELETE' });
+                adminApp.showSuccess('message', 'Media deleted successfully!');
+                loadGallery();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        }
+
+        document.getElementById('upload-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('file', document.getElementById('file').files[0]);
+            formData.append('type', document.getElementById('type').value);
+            formData.append('title_en', document.getElementById('title-en').value);
+            formData.append('title_kn', document.getElementById('title-kn').value);
+            formData.append('description_en', document.getElementById('description-en').value);
+            formData.append('description_kn', document.getElementById('description-kn').value);
+            formData.append('festival', document.getElementById('festival').value);
+
+            try {
+                const response = await fetch(`${window.location.origin}/api/admin/gallery`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.message);
+
+                adminApp.showSuccess('message', 'Media uploaded successfully!');
+                document.getElementById('upload-form').reset();
+                loadGallery();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        });
+
+        loadGallery();
+    </script>
+</body>
+
+</html>

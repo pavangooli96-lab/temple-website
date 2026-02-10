@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Announcements - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/admin/css/admin-style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h2>🕉️ Temple Admin</h2>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="manage-poojas.html">Manage Poojas</a></li>
+                    <li><a href="manage-events.html">Manage Events</a></li>
+                    <li><a href="manage-gallery.html">Manage Gallery</a></li>
+                    <li><a href="manage-donations.html">Manage Donations</a></li>
+                    <li><a href="manage-announcements.html" class="active">Manage Announcements</a></li>
+                    <li><a href="#" onclick="adminApp.logout(); return false;">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Manage Announcements</h1>
+                <button onclick="adminApp.logout()" class="admin-logout">Logout</button>
+            </div>
+
+            <div class="admin-card">
+                <h2 id="form-title">Add New Announcement</h2>
+                <div id="message"></div>
+                <form id="announcement-form" class="admin-form">
+                    <input type="hidden" id="announcement-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title-en">Title (English) *</label>
+                            <input type="text" id="title-en" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="title-kn">Title (Kannada) *</label>
+                            <input type="text" id="title-kn" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="content-en">Content (English) *</label>
+                            <textarea id="content-en" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="content-kn">Content (Kannada) *</label>
+                            <textarea id="content-kn" rows="4" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="normal">Normal</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">Save Announcement</button>
+                        <button type="button" onclick="resetForm()" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>All Announcements</h2>
+                <div id="announcements-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        let editingId = null;
+
+        async function loadAnnouncements() {
+            try {
+                const response = await adminApp.fetchAPI('/announcements');
+                const announcements = response.data;
+
+                if (announcements.length === 0) {
+                    document.getElementById('announcements-list').innerHTML = '<p>No announcements yet.</p>';
+                    return;
+                }
+
+                const html = `
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title (EN)</th>
+                                <th>Priority</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${announcements.map(a => `
+                                <tr>
+                                    <td>${a.title_en}</td>
+                                    <td><span style="color: ${a.priority === 'high' ? 'red' : a.priority === 'medium' ? 'orange' : 'green'}">${a.priority}</span></td>
+                                    <td>${new Date(a.date).toLocaleDateString()}</td>
+                                    <td class="actions">
+                                        <button onclick="editAnnouncement(${a.id})" class="btn-edit">Edit</button>
+                                        <button onclick="deleteAnnouncement(${a.id})" class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+
+                document.getElementById('announcements-list').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading announcements:', error);
+            }
+        }
+
+        async function editAnnouncement(id) {
+            try {
+                const response = await adminApp.fetchAPI(`/announcements`);
+                const announcement = response.data.find(a => a.id === id);
+
+                editingId = id;
+                document.getElementById('announcement-id').value = id;
+                document.getElementById('form-title').textContent = 'Edit Announcement';
+                document.getElementById('title-en').value = announcement.title_en;
+                document.getElementById('title-kn').value = announcement.title_kn;
+                document.getElementById('content-en').value = announcement.content_en;
+                document.getElementById('content-kn').value = announcement.content_kn;
+                document.getElementById('priority').value = announcement.priority;
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        }
+
+        async function deleteAnnouncement(id) {
+            if (!adminApp.confirmDelete('Delete this announcement?')) return;
+
+            try {
+                await adminApp.fetchAPI(`/admin/announcements/${id}`, { method: 'DELETE' });
+                adminApp.showSuccess('message', 'Announcement deleted successfully!');
+                loadAnnouncements();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        }
+
+        function resetForm() {
+            editingId = null;
+            document.getElementById('announcement-form').reset();
+            document.getElementById('announcement-id').value = '';
+            document.getElementById('form-title').textContent = 'Add New Announcement';
+        }
+
+        document.getElementById('announcement-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                title_en: document.getElementById('title-en').value,
+                title_kn: document.getElementById('title-kn').value,
+                content_en: document.getElementById('content-en').value,
+                content_kn: document.getElementById('content-kn').value,
+                priority: document.getElementById('priority').value
+            };
+
+            try {
+                if (editingId) {
+                    await adminApp.fetchAPI(`/admin/announcements/${editingId}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(data)
+                    });
+                    adminApp.showSuccess('message', 'Announcement updated successfully!');
+                } else {
+                    await adminApp.fetchAPI('/admin/announcements', {
+                        method: 'POST',
+                        body: JSON.stringify(data)
+                    });
+                    adminApp.showSuccess('message', 'Announcement added successfully!');
+                }
+
+                resetForm();
+                loadAnnouncements();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        });
+
+        loadAnnouncements();
+    </script>
+</body>
+
+</html>

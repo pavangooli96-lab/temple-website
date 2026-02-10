@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Donations - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/admin/css/admin-style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h2>🕉️ Temple Admin</h2>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="manage-poojas.html">Manage Poojas</a></li>
+                    <li><a href="manage-events.html">Manage Events</a></li>
+                    <li><a href="manage-gallery.html">Manage Gallery</a></li>
+                    <li><a href="manage-donations.html" class="active">Manage Donations</a></li>
+                    <li><a href="manage-announcements.html">Manage Announcements</a></li>
+                    <li><a href="#" onclick="adminApp.logout(); return false;">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Manage Donations</h1>
+                <button onclick="adminApp.logout()" class="admin-logout">Logout</button>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3 id="total-donations">-</h3>
+                    <p>Total Donations</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, var(--admin-success), #229954);">
+                    <h3 id="total-amount">₹ -</h3>
+                    <p>Total Amount</p>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2>All Donations</h2>
+                <div id="donations-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        async function loadDonations() {
+            try {
+                const response = await adminApp.fetchAPI('/admin/donations');
+                const donations = response.data;
+
+                // Load stats
+                const stats = await adminApp.fetchAPI('/donations/stats');
+                document.getElementById('total-donations').textContent = stats.data.total_donations;
+                document.getElementById('total-amount').textContent = '₹ ' + (stats.data.total_amount || 0).toLocaleString();
+
+                if (donations.length === 0) {
+                    document.getElementById('donations-list').innerHTML = '<p>No donations recorded yet.</p>';
+                    return;
+                }
+
+                const html = `
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Donor Name</th>
+                                <th>Amount</th>
+                                <th>Purpose</th>
+                                <th>Contact</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${donations.map(d => `
+                                <tr>
+                                    <td>${d.donor_name}</td>
+                                    <td>₹ ${d.amount.toLocaleString()}</td>
+                                    <td>${d.purpose || '-'}</td>
+                                    <td>${d.contact || '-'}</td>
+                                    <td>${new Date(d.date).toLocaleDateString()}</td>
+                                    <td class="actions">
+                                        <button onclick="deleteDonation(${d.id})" class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+
+                document.getElementById('donations-list').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading donations:', error);
+            }
+        }
+
+        async function deleteDonation(id) {
+            if (!adminApp.confirmDelete('Delete this donation record?')) return;
+
+            try {
+                await adminApp.fetchAPI(`/admin/donations/${id}`, { method: 'DELETE' });
+                adminApp.showSuccess('message', 'Donation deleted successfully!');
+                loadDonations();
+            } catch (error) {
+                console.error('Error deleting donation:', error);
+            }
+        }
+
+        loadDonations();
+    </script>
+</body>
+
+</html>

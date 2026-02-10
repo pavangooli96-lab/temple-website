@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Events - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/admin/css/admin-style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h2>🕉️ Temple Admin</h2>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="manage-poojas.html">Manage Poojas</a></li>
+                    <li><a href="manage-events.html" class="active">Manage Events</a></li>
+                    <li><a href="manage-gallery.html">Manage Gallery</a></li>
+                    <li><a href="manage-donations.html">Manage Donations</a></li>
+                    <li><a href="manage-announcements.html">Manage Announcements</a></li>
+                    <li><a href="#" onclick="adminApp.logout(); return false;">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Manage Events</h1>
+                <button onclick="adminApp.logout()" class="admin-logout">Logout</button>
+            </div>
+
+            <div class="admin-card">
+                <h2 id="form-title">Add New Event</h2>
+                <div id="message"></div>
+                <form id="event-form" class="admin-form">
+                    <input type="hidden" id="event-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title-en">Event Title (English) *</label>
+                            <input type="text" id="title-en" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="title-kn">Event Title (Kannada) *</label>
+                            <input type="text" id="title-kn" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Event Date *</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="description-en">Description (English)</label>
+                            <textarea id="description-en" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="description-kn">Description (Kannada)</label>
+                            <textarea id="description-kn" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image-url">Image URL (optional)</label>
+                        <input type="text" id="image-url" placeholder="e.g., /uploads/events/image.jpg">
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">Save Event</button>
+                        <button type="button" onclick="resetForm()" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>All Events</h2>
+                <div id="events-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        let editingId = null;
+
+        async function loadEvents() {
+            try {
+                const response = await adminApp.fetchAPI('/events');
+                const events = response.data;
+
+                if (events.length === 0) {
+                    document.getElementById('events-list').innerHTML = '<p>No events added yet.</p>';
+                    return;
+                }
+
+                const html = `
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title (EN)</th>
+                                <th>Title (KN)</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${events.map(e => `
+                                <tr>
+                                    <td>${e.title_en}</td>
+                                    <td>${e.title_kn}</td>
+                                    <td>${new Date(e.date).toLocaleDateString()}</td>
+                                    <td class="actions">
+                                        <button onclick="editEvent(${e.id})" class="btn-edit">Edit</button>
+                                        <button onclick="deleteEvent(${e.id})" class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+
+                document.getElementById('events-list').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading events:', error);
+            }
+        }
+
+        async function editEvent(id) {
+            try {
+                const response = await adminApp.fetchAPI(`/events/${id}`);
+                const event = response.data;
+
+                editingId = id;
+                document.getElementById('event-id').value = id;
+                document.getElementById('form-title').textContent = 'Edit Event';
+                document.getElementById('title-en').value = event.title_en;
+                document.getElementById('title-kn').value = event.title_kn;
+                document.getElementById('date').value = event.date;
+                document.getElementById('description-en').value = event.description_en || '';
+                document.getElementById('description-kn').value = event.description_kn || '';
+                document.getElementById('image-url').value = event.image_url || '';
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        }
+
+        async function deleteEvent(id) {
+            if (!adminApp.confirmDelete('Delete this event?')) return;
+
+            try {
+                await adminApp.fetchAPI(`/admin/events/${id}`, { method: 'DELETE' });
+                adminApp.showSuccess('message', 'Event deleted successfully!');
+                loadEvents();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        }
+
+        function resetForm() {
+            editingId = null;
+            document.getElementById('event-form').reset();
+            document.getElementById('event-id').value = '';
+            document.getElementById('form-title').textContent = 'Add New Event';
+        }
+
+        document.getElementById('event-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                title_en: document.getElementById('title-en').value,
+                title_kn: document.getElementById('title-kn').value,
+                date: document.getElementById('date').value,
+                description_en: document.getElementById('description-en').value,
+                description_kn: document.getElementById('description-kn').value,
+                image_url: document.getElementById('image-url').value
+            };
+
+            try {
+                if (editingId) {
+                    await adminApp.fetchAPI(`/admin/events/${editingId}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(data)
+                    });
+                    adminApp.showSuccess('message', 'Event updated successfully!');
+                } else {
+                    await adminApp.fetchAPI('/admin/events', {
+                        method: 'POST',
+                        body: JSON.stringify(data)
+                    });
+                    adminApp.showSuccess('message', 'Event added successfully!');
+                }
+
+                resetForm();
+                loadEvents();
+            } catch (error) {
+                adminApp.showError('message', error.message);
+            }
+        });
+
+        loadEvents();
+    </script>
+</body>
+
+</html>

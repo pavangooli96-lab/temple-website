@@ -1,0 +1,28 @@
+{
+  "name": "kariyamma-devi-temple-website",
+  "version": "1.0.0",
+  "description": "Official website for Kariyamma Devi Temple, Goolihatti Village",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "keywords": [
+    "temple",
+    "kariyamma",
+    "goolihatti",
+    "chitradurga",
+    "karnataka"
+  ],
+  "author": "Kariyamma Devi Temple Committee",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "bcrypt": "^5.1.1",
+    "express-session": "^1.17.3",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  }
+}

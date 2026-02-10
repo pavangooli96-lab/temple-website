@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="donations.title">ದೇಣಿಗೆಗಳು - ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="temple-info">
+                    <span>📞 +91-XXXXXXXXXX</span>
+                    <span>📧 kariyammatemple@example.com</span>
+                </div>
+                <button id="lang-toggle" class="lang-toggle">English</button>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🕉️</div>
+                    <div class="logo-text">
+                        <h1 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h1>
+                        <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ</p>
+                    </div>
+                </div>
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle">☰</button>
+                <nav class="nav">
+                    <a href="index.html" data-i18n="nav.home">ಮುಖಪುಟ</a>
+                    <a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a>
+                    <a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a>
+                    <a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a>
+                    <a href="gallery.html" data-i18n="nav.gallery">ಗ್ಯಾಲರಿ</a>
+                    <a href="donations.html" data-i18n="nav.donations">ದೇಣಿಗೆಗಳು</a>
+                    <a href="announcements.html" data-i18n="nav.announcements">ಪ್ರಕಟಣೆಗಳು</a>
+                    <a href="contact.html" data-i18n="nav.contact">ಸಂಪರ್ಕಿಸಿ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="section-title" data-i18n="donations.title">ದೇಣಿಗೆಗಳು</h1>
+            <p class="text-center" data-i18n="donations.subtitle">ದೇವಸ್ಥಾನವನ್ನು ಬೆಂಬಲಿಸಿ</p>
+
+            <div class="card-grid mt-3">
+                <div class="card">
+                    <h3 data-i18n="donations.upiPayment">UPI ಪಾವತಿ</h3>
+                    <div class="text-center">
+                        <p><strong>UPI ID:</strong> kariyammatemple@upi</p>
+                        <img src="/images/upi-qr.png" alt="UPI QR Code" style="max-width: 200px; margin: 1rem auto;">
+                        <p><small>Scan to donate via UPI</small></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 data-i18n="donations.bankDetails">ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು</h3>
+                    <p><strong data-i18n="donations.accountName">ಖಾತೆ ಹೆಸರು:</strong> Kariyamma Devi Temple</p>
+                    <p><strong data-i18n="donations.accountNumber">ಖಾತೆ ಸಂಖ್ಯೆ:</strong> XXXXXXXXXXXX</p>
+                    <p><strong data-i18n="donations.ifscCode">IFSC ಕೋಡ್:</strong> XXXXXX</p>
+                    <p><strong data-i18n="donations.bankName">ಬ್ಯಾಂಕ್ ಹೆಸರು:</strong> State Bank of India</p>
+                </div>
+            </div>
+
+            <div class="mt-3" style="max-width: 600px; margin: 2rem auto;">
+                <h2 class="text-center mb-2">Record Your Donation</h2>
+                <div id="donation-message"></div>
+                <form id="donation-form" class="card">
+                    <div class="form-group">
+                        <label for="donor-name" data-i18n="donations.donorName">ನಿಮ್ಮ ಹೆಸರು</label>
+                        <input type="text" id="donor-name" required data-i18n-placeholder="donations.donorName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount" data-i18n="donations.amount">ಮೊತ್ತ</label>
+                        <input type="number" id="amount" required min="1" data-i18n-placeholder="donations.amount">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="purpose" data-i18n="donations.purpose">ದೇಣಿಗೆ ಉದ್ದೇಶ</label>
+                        <input type="text" id="purpose" data-i18n-placeholder="donations.purpose">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact" data-i18n="donations.contact">ಸಂಪರ್ಕ ಸಂಖ್ಯೆ</label>
+                        <input type="tel" id="contact" data-i18n-placeholder="donations.contact">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;"
+                        data-i18n="donations.submit">ಸಲ್ಲಿಸಿ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h3>
+                    <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ - 577527, ಕರ್ನಾಟಕ</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="nav.home">ಮುಖಪುಟ</h3>
+                    <p><a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a></p>
+                    <p><a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a></p>
+                    <p><a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="contact.title">ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ</h3>
+                    <p>📞 +91-XXXXXXXXXX</p>
+                    <p>📧 kariyammatemple@example.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2026 ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ. ಎಲ್ಲಾ ಹಕ್ಕುಗಳೂ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.getElementById('donation-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                donor_name: document.getElementById('donor-name').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                purpose: document.getElementById('purpose').value,
+                contact: document.getElementById('contact').value
+            };
+
+            try {
+                const response = await templeApp.submitDonation(data);
+                templeApp.showSuccess('donation-message', templeApp.t('donations.thankYou'));
+                document.getElementById('donation-form').reset();
+
+                setTimeout(() => {
+                    document.getElementById('donation-message').innerHTML = '';
+                }, 5000);
+            } catch (error) {
+                templeApp.showError('donation-message', error.message);
+            }
+        });
+    </script>
+</body>
+
+</html>

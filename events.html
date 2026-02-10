@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Kariyamma Devi Temple</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="temple-info">
+                    <span>📞 +91-XXXXXXXXXX</span>
+                    <span>📧 kariyammatemple@example.com</span>
+                </div>
+                <button id="lang-toggle" class="lang-toggle">English</button>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🕉️</div>
+                    <div class="logo-text">
+                        <h1 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h1>
+                        <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ</p>
+                    </div>
+                </div>
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle">☰</button>
+                <nav class="nav">
+                    <a href="index.html" data-i18n="nav.home">ಮುಖಪುಟ</a>
+                    <a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a>
+                    <a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a>
+                    <a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a>
+                    <a href="gallery.html" data-i18n="nav.gallery">ಗ್ಯಾಲರಿ</a>
+                    <a href="donations.html" data-i18n="nav.donations">ದೇಣಿಗೆಗಳು</a>
+                    <a href="announcements.html" data-i18n="nav.announcements">ಪ್ರಕಟಣೆಗಳು</a>
+                    <a href="contact.html" data-i18n="nav.contact">ಸಂಪರ್ಕಿಸಿ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="section-title" data-i18n="events.title">ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಹಬ್ಬಗಳು</h1>
+            <div id="events-content"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="siteName">ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ</h3>
+                    <p data-i18n="location">ಗೂಳಿಹಟ್ಟಿ ಗ್ರಾಮ, ಹೊಸದುರ್ಗ ತಾಲೂಕು, ಚಿತ್ರದುರ್ಗ - 577527, ಕರ್ನಾಟಕ</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="nav.home">ಮುಖಪುಟ</h3>
+                    <p><a href="about.html" data-i18n="nav.about">ನಮ್ಮ ಬಗ್ಗೆ</a></p>
+                    <p><a href="poojas.html" data-i18n="nav.poojas">ಪೂಜೆಗಳು</a></p>
+                    <p><a href="events.html" data-i18n="nav.events">ಕಾರ್ಯಕ್ರಮಗಳು</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="contact.title">ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ</h3>
+                    <p>📞 +91-XXXXXXXXXX</p>
+                    <p>📧 kariyammatemple@example.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">© 2026 ಕರಿಯಮ್ಮ ದೇವಿ ದೇವಸ್ಥಾನ. ಎಲ್ಲಾ ಹಕ್ಕುಗಳೂ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        async function loadEvents() {
+            const container = document.getElementById('events-content');
+            templeApp.showLoading('events-content');
+
+            try {
+                const response = await templeApp.fetchEvents();
+                const events = response.data;
+
+                if (events.length === 0) {
+                    container.innerHTML = `<p class="text-center">${templeApp.t('common.noData')}</p>`;
+                    return;
+                }
+
+                const lang = templeApp.currentLang();
+                const today = new Date();
+
+                const upcoming = events.filter(e => new Date(e.date) >= today);
+                const past = events.filter(e => new Date(e.date) < today);
+
+                let html = '';
+
+                if (upcoming.length > 0) {
+                    html += `<h2 class="mt-2" data-i18n="events.upcoming">${templeApp.t('events.upcoming')}</h2>`;
+                    html += '<div class="card-grid">';
+                    upcoming.forEach(event => {
+                        html += `
+                            <div class="card">
+                                ${event.image_url ? `<img src="${event.image_url}" alt="${event['title_' + lang]}" style="width:100%; border-radius:var(--radius-md); margin-bottom:var(--spacing-sm);">` : ''}
+                                <h3>${event['title_' + lang]}</h3>
+                                <p><strong>${templeApp.t('events.date')}:</strong> ${templeApp.formatDate(event.date)}</p>
+                                <p>${event['description_' + lang] || ''}</p>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+
+                if (past.length > 0) {
+                    html += `<h2 class="mt-3" data-i18n="events.past">${templeApp.t('events.past')}</h2>`;
+                    html += '<div class="card-grid">';
+                    past.forEach(event => {
+                        html += `
+                            <div class="card">
+                                ${event.image_url ? `<img src="${event.image_url}" alt="${event['title_' + lang]}" style="width:100%; border-radius:var(--radius-md); margin-bottom:var(--spacing-sm);">` : ''}
+                                <h3>${event['title_' + lang]}</h3>
+                                <p><strong>${templeApp.t('events.date')}:</strong> ${templeApp.formatDate(event.date)}</p>
+                                <p>${event['description_' + lang] || ''}</p>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+
+                container.innerHTML = html;
+            } catch (error) {
+                templeApp.showError('events-content', templeApp.t('common.error'));
+            }
+        }
+
+        loadEvents();
+    </script>
+</body>
+
+</html>

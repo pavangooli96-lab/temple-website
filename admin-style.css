@@ -1,0 +1,228 @@
+/* ============================================
+   ADMIN PANEL STYLES
+   ============================================ */
+
+:root {
+    --admin-primary: #2C3E50;
+    --admin-secondary: #34495E;
+    --admin-accent: #3498DB;
+    --admin-success: #27AE60;
+    --admin-warning: #F39C12;
+    --admin-danger: #E74C3C;
+}
+
+/* Admin Layout */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 250px;
+    background-color: var(--admin-primary);
+    color: var(--white);
+    padding: var(--spacing-md);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-sidebar h2 {
+    color: var(--white);
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.25rem;
+}
+
+.admin-nav {
+    list-style: none;
+}
+
+.admin-nav li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.admin-nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background-color: var(--admin-secondary);
+    color: var(--white);
+}
+
+.admin-main {
+    flex: 1;
+    margin-left: 250px;
+    padding: var(--spacing-lg);
+    background-color: var(--light-gray);
+}
+
+.admin-header {
+    background-color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-header h1 {
+    margin: 0;
+    color: var(--admin-primary);
+}
+
+.admin-logout {
+    background-color: var(--admin-danger);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+}
+
+.admin-logout:hover {
+    background-color: #C0392B;
+}
+
+/* Admin Cards */
+.admin-card {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--admin-accent), #2980B9);
+    color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: var(--white);
+    font-size: 2rem;
+    margin: 0;
+}
+
+.stat-card p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Admin Tables */
+.admin-table {
+    width: 100%;
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.admin-table th {
+    background-color: var(--admin-primary);
+    color: var(--white);
+}
+
+.admin-table td {
+    padding: var(--spacing-sm);
+}
+
+.admin-table .actions {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.btn-edit {
+    background-color: var(--admin-accent);
+    color: var(--white);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+.btn-delete {
+    background-color: var(--admin-danger);
+    color: var(--white);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+/* Admin Forms */
+.admin-form {
+    background-color: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Login Page */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+}
+
+.login-card {
+    background-color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-card h1 {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--admin-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 200px;
+    }
+
+    .admin-main {
+        margin-left: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .admin-container {
+        flex-direction: column;
+    }
+}
